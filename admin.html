@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-atheme="blackred">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r'30' fill='%2317090b'/%3E%3Cpath d='M32 13c12.5 0 21 8.5 21 19 0 10.5-9.5 19-21 19s-21-8.5-21-19c0-8.5 6.5-15 15-17l-6.5 11 9 2.5L33 13z' fill='%23ef4444'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>EMARNI · Master Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="admin.css?v=10">
+</head>
+<body>
+
+  <!-- ---------- Login gate ---------- -->
+  <div class="gate" id="loginView">
+    <form class="gate-card" id="loginForm" autocomplete="off">
+      <div class="gate-logo">E</div>
+      <h1>EMARNI Admin</h1>
+      <p class="hint">Master administration console. Access is limited to the authorized administrator account.</p>
+      <label>Admin email <input id="loginEmail" type="email" required autocomplete="username" placeholder="infochat@emarni.com"></label>
+      <label>Password <input id="loginPass" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+      <p class="error" id="loginError" role="alert"></p>
+      <button class="btn" type="submit" id="loginBtn">Sign in to dashboard</button>
+      <button class="link" type="button" id="loginReset">Reset admin password by email</button>
+      <a class="link" href="./">Back to EMARNI</a>
+    </form>
+    <div class="gate-card denied" id="denyCard" hidden>
+      <h1>Access restricted</h1>
+      <p id="denyText" class="hint"></p>
+      <ul class="deny-list" id="denyList"></ul>
+      <button class="btn ghost" type="button" id="denyBack">Sign out and return</button>
+    </div>
+  </div>
+
+  <!-- ---------- Dashboard shell ---------- -->
+  <div class="shell" id="shell" hidden>
+    <aside class="side" id="side">
+      <div class="side-brand">
+        <span class="side-mark">E</span>
+        <span class="side-name">EMARNI<small>Master Admin</small></span>
+        <button class="icon-btn side-x" id="sideToggle" title="Collapse sidebar" aria-label="Toggle sidebar"><i data-icon="more"></i></button>
+      </div>
+      <nav class="side-nav" id="sideNav"><!-- rendered by main.js --></nav>
+      <div class="side-foot">
+        <span class="pill green" id="dbPill"><i data-icon="dot"></i>Database live</span>
+        <small>Firebase Realtime Database</small>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Open menu"><i data-icon="more"></i></button>
+        <div class="crumb">
+          <span class="crumb-root">Admin</span>
+          <span class="crumb-sep">/</span>
+          <b id="crumbName">Overview</b>
+        </div>
+        <div class="global-search">
+          <i data-icon="search"></i>
+          <input id="globalSearch" type="search" placeholder="Search this section…" autocomplete="off">
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="notifyBell" title="Notifications" aria-label="Notifications"><i data-icon="bell"></i></button>
+          <label class="theme-select" title="Dashboard theme">
+            <i data-icon="sun"></i>
+            <select id="themeSelect" aria-label="Dashboard theme">
+              <option value="blackred">Black & Red</option>
+              <option value="whitered">White & Red</option>
+              <option value="crimson">Slate & Crimson</option>
+              <option value="weather">Weather Adaptive</option>
+            </select>
+          </label>
+          <button class="icon-btn" id="fsBtn" title="Fullscreen" aria-label="Fullscreen"><i data-icon="arrow"></i></button>
+          <div class="profile-wrap">
+            <button class="profile-btn" id="profileBtn">
+              <span class="av sm" id="adminAv">A</span>
+              <span class="profile-meta"><b id="adminName">Admin</b><small id="adminEmail">—</small></span>
+            </button>
+            <div class="profile-menu" id="profileMenu" hidden>
+              <button type="button" data-act="reset-pw">Send password reset email</button>
+              <button type="button" data-act="refresh">Reload dashboard data</button>
+              <button type="button" data-act="logout" class="danger">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1 id="pageTitle">Overview</h1>
+            <p class="hint" id="pageSub">Live platform statistics and quick actions.</p>
+          </div>
+          <div class="page-actions row" id="pageActions"></div>
+        </div>
+        <div id="view" class="view" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Shared modal + toast -->
+  <dialog id="dlgAdmin">
+    <form method="dialog" id="dlgForm">
+      <header class="dlg-head"><h2 id="dlgTitle">Details</h2><button class="icon-btn" value="cancel" aria-label="Close"><i data-icon="x"></i></button></header>
+      <div class="dlg-body" id="dlgBody"></div>
+      <footer class="row dlg-foot" id="dlgFoot"></footer>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="admin/main.js"></script>
+</body>
+</html>
